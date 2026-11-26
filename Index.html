@@ -1,11 +1,416 @@
-HTML
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>OluxPay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OluxPay - Digital Wallet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    max-width: 450px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.logo span {
+    color: white;
+}
+
+.profile {
+    background: #1c2540;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.welcome p {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.wallet {
+    background: linear-gradient(135deg, #7138e8, #2866e8);
+    padding: 24px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 30px rgba(73, 52, 200, 0.2);
+}
+
+.wallet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wallet-top p {
+    font-size: 14px;
+    color: #e0d7ff;
+}
+
+.eye {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+}
+
+.balance {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0 22px;
+}
+
+.wallet-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.wallet-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add {
+    background: white;
+    color: #6337d8;
+}
+
+.withdraw {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+}
+
+.section-title {
+    font-size: 18px;
+    margin: 25px 0 15px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.action {
+    background: #151d33;
+    border-radius: 16px;
+    padding: 17px 5px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.action-icon {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.action p {
+    font-size: 12px;
+    color: #d1d5db;
+}
+
+.pi-card {
+    background: #151d33;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #273453;
+    margin-top: 10px;
+}
+
+.pi-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pi-icon {
+    background: #5b3cc4;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.pi-card p {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.pi-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background: #6d45d8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.transaction {
+    background: #151d33;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.transaction-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.transaction-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #202b47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transaction p {
+    font-size: 14px;
+}
+
+.transaction small {
+    display: block;
+    color: #9ca3af;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.amount {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    background: #151d33;
+    padding: 16px 8px;
+    border-radius: 18px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.bottom-nav div {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.bottom-nav .active {
+    color: #a78bfa;
+}
+
+.bottom-nav span {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.footer {
+    text-align: center;
+    color: #606b84;
+    font-size: 11px;
+    padding: 15px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to OluxPay</h1>
-    <p>Simple and secure Pi payments.</p>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">OLUX<span>PAY</span></div>
+        <div class="profile">👤</div>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome to OluxPay 👋</h2>
+        <p>Your money, your control.</p>
+    </div>
+
+    <div class="wallet">
+
+        <div class="wallet-top">
+            <p>Total Wallet Balance</p>
+            <button class="eye" onclick="toggleBalance()">👁</button>
+        </div>
+
+        <div class="balance" id="balance">₦0.00</div>
+
+        <div class="wallet-buttons">
+            <button class="add" onclick="showMessage('Add Money')">＋ Add Money</button>
+            <button class="withdraw" onclick="showMessage('Withdraw')">↗ Withdraw</button>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Quick Actions</h3>
+
+    <div class="actions">
+        <div class="action" onclick="showMessage('Send Money')">
+            <div class="action-icon">↗</div>
+            <p>Send</p>
+        </div>
+
+        <div class="action" onclick="showMessage('Receive Money')">
+            <div class="action-icon">↙</div>
+            <p>Receive</p>
+        </div>
+
+        <div class="action" onclick="showMessage('Payments')">
+            <div class="action-icon">💳</div>
+            <p>Pay</p>
+        </div>
+
+        <div class="action" onclick="showMessage('Transaction History')">
+            <div class="action-icon">📋</div>
+            <p>History</p>
+        </div>
+    </div>
+
+    <h3 class="section-title">Pi Wallet</h3>
+
+    <div class="pi-card">
+        <div class="pi-title">
+            <div class="pi-icon">π</div>
+            <h3>OluxPay × Pi Network</h3>
+        </div>
+
+        <p>Explore the future of digital payments with Pi. Pi payment integration will be added when officially supported.</p>
+
+        <button class="pi-button" onclick="showMessage('Pi Wallet')">
+            Explore Pi Payments
+        </button>
+    </div>
+
+    <h3 class="section-title">Recent Transactions</h3>
+
+    <div class="transaction">
+        <div class="transaction-left">
+            <div class="transaction-icon">↙</div>
+            <div>
+                <p>Money Received</p>
+                <small>No transactions yet</small>
+            </div>
+        </div>
+        <div class="amount" style="color:#9ca3af;">₦0.00</div>
+    </div>
+
+    <div class="transaction">
+        <div class="transaction-left">
+            <div class="transaction-icon">↗</div>
+            <div>
+                <p>Money Sent</p>
+                <small>No transactions yet</small>
+            </div>
+        </div>
+        <div class="amount" style="color:#9ca3af;">₦0.00</div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="active" onclick="showMessage('Home')">
+            <span>⌂</span>Home
+        </div>
+
+        <div onclick="showMessage('Wallet')">
+            <span>▣</span>Wallet
+        </div>
+
+        <div onclick="showMessage('Activity')">
+            <span>◷</span>Activity
+        </div>
+
+        <div onclick="showMessage('Profile')">
+            <span>◉</span>Profile
+        </div>
+    </div>
+
+    <div class="footer">
+        OluxPay © 2026 · Digital Wallet Interface
+    </div>
+
+</div>
+
+<script>
+let balanceVisible = true;
+
+function toggleBalance() {
+    const balance = document.getElementById("balance");
+
+    if (balanceVisible) {
+        balance.innerText = "••••••••";
+    } else {
+        balance.innerText = "₦0.00";
+    }
+
+    balanceVisible = !balanceVisible;
+}
+
+function showMessage(section) {
+    alert(section + " feature is coming soon to OluxPay!");
+}
+</script>
+
 </body>
 </html>
